@@ -1,0 +1,44 @@
+# Production-like stack: PostgreSQL 17 + application.
+#   cp .env.example .env   (fill in secrets — see docs/08-deployment.md)
+#   docker compose up -d --build
+#   docker compose run --rm app npm run db:seed     # optional: fictional demo data
+# Put a TLS-terminating reverse proxy (Caddy, nginx, Traefik) in front of port 3000.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kujdesi
+      POSTGRES_USER: kujdesi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      TZ: Europe/Belgrade
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kujdesi -d kujdesi"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # Not published to the host: only the app container can reach the database.
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://kujdesi:${POSTGRES_PASSWORD}@db:5432/kujdesi?schema=public
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?set APP_ENCRYPTION_KEY}
+      APP_HMAC_KEY: ${APP_HMAC_KEY:?set APP_HMAC_KEY}
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      STORAGE_DIR: /var/lib/kujdesi/storage
+      SMS_PROVIDER: ${SMS_PROVIDER:-log}
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - storage:/var/lib/kujdesi/storage
+
+volumes:
+  pgdata:
+  storage:

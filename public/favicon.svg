@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kujdesi">
+  <!-- Original Kujdesi mark: open hands forming a heart around a medical cross -->
+  <path d="M32 56C18 46 8 37 8 25.5 8 18 13.8 12 21 12c4.6 0 8.6 2.4 11 6 2.4-3.6 6.4-6 11-6 7.2 0 13 6 13 13.5C56 37 46 46 32 56z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M28.5 23h7v7h7v7h-7v7h-7v-7h-7v-7h7z" fill="currentColor"/>
+</svg>

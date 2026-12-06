@@ -1,0 +1,6 @@
+{
+  "main": "launcher.cjs",
+  "output": "../dist/Kujdesi.exe",
+  "disableExperimentalSEAWarning": true,
+  "useCodeCache": false
+}

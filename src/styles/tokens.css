@@ -1,0 +1,107 @@
+/*
+ * Centralized design tokens. Every value is a verified color/metric from the public iPacienti
+ * resources documented in docs/01-rea-analysis.md (C = public CSS, P = public screenshot pixels).
+ * Components must reference these variables (directly or via tailwind.config.ts) — never raw hex.
+ */
+:root {
+  /* Brand / primary teal */
+  --c-primary: #06b8b7;            /* C+P header, buttons, active tab */
+  --c-primary-hover: #079b9a;      /* C .signInBtn:hover */
+  --c-primary-link: #09b8b6;       /* C sign-in links, P active nav */
+  --c-primary-tint: #e6f8f8;       /* C modal close bg */
+  --c-primary-soft: #c6eaea;       /* P stat tile bg */
+  --c-primary-soft-border: #c6eae9;/* P secondary button border */
+  --c-primary-soft-text: #96dddd;  /* P secondary button text */
+  --c-primary-select: rgba(6, 184, 183, 0.2);  /* C language dropdown active */
+  --c-primary-hover-bg: rgba(6, 184, 183, 0.1);/* C dropdown hover */
+  --c-teal-dark: #239492;          /* C .h1Color */
+  --c-teal-label: #1aa09e;         /* C .labels */
+  --c-teal-nav-css: #15a5a3;       /* C .topnav a.active (alternate) */
+  --c-accent-bright: #11cecd;      /* C .btn-print/.btn-save1 */
+  --c-accent-cash: #1dc2c1;        /* P Arka buttons */
+  --c-calendar-head: #01c5c1;      /* P mini calendar */
+  --c-slate-teal: #66a3ad;         /* C .btn-search / P active view */
+  --c-slate-teal-hover: rgba(102, 163, 173, 0.86); /* C .mytable-row:hover #66a3addb */
+  --c-pale-teal: #a2cfd4;          /* C .item-bg3 */
+  --gradient-brand: linear-gradient(90deg, #239492 0%, #06b8b7 32%, #07c7c6 100%); /* C .bg-gradient-logo */
+
+  /* Secondary accents (stat tiles: icon / background) */
+  --c-purple: #7366ef;   --c-purple-bg: #e8e6fc;   /* P */
+  --c-orange: #ff7000;   --c-orange-bg: #ffcfba;   /* P */
+  --c-orange-save: rgba(252, 158, 91, 0.8);        /* C .btn-save #fc9e5bcc */
+  --c-green: #2bc871;    --c-green-bg: #dcf6e8;    /* P */
+  --c-red: #ff0f00;      --c-red-bg: #f8c3c0;      /* P */
+  --c-danger-dark: #bc1212;                         /* P Mbyll arkën */
+  --c-alert-red: #ff1d1b;                           /* P allergy value */
+  --c-weekend: #c94243;                             /* P mini calendar weekend */
+  --c-icon-lightblue: #42c2d8;                      /* C */
+  --c-icon-lightgreen: #76cd4d;                     /* C */
+  --c-icon-lilac: #b198dc;                          /* C .item-printer */
+  --c-icon-steel: #4682b4;                          /* C */
+  --c-status-active: #239593;                       /* C .circle-iconSatus1 */
+  --c-status-pending: #ffc107;                      /* C .circle-iconSatus0 */
+
+  /* Calendar events (P) */
+  --c-evt-green-bg: #cff0ed;  --c-evt-green-border: #67d2c5;
+  --c-evt-blue-bg: #b2ecff;   --c-evt-blue-border: #00bfff;
+  --c-evt-title: #2d7970;     --c-evt-time: #2e988c;
+
+  /* Semantic (C sb-admin-2 :root) */
+  --c-success: #1cc88a;  --c-info: #36b9cc;  --c-warning: #f6c23e;  --c-danger: #e74a3b;  --c-secondary: #858796;
+  /* Notifications (toastr defaults loaded on public sign-in page) */
+  --c-toast-success: #51a351;  --c-toast-error: #bd362f;  --c-toast-warning: #f89406;  --c-toast-info: #2f96b4;
+
+  /* Neutrals */
+  --c-page: #f6f6f6;          /* P */
+  --c-page-alt: #f0f0f0;      /* P Arka */
+  --c-surface: #ffffff;
+  --c-table-head: #e9ecef;    /* P invoice */
+  --c-table-stripe: #f9f9f9;  /* P invoice */
+  --c-divider: #e8e8e8;       /* P */
+  --c-rule: #e1e1e1;          /* P */
+  --c-input-border: #d1d6d7;  /* C .textAreaVisitStyle */
+  --c-input-disabled-bg: #f6fafb; --c-input-disabled-border: #ced9d8; /* C */
+  --c-text-strong: #000000;
+  --c-text: #2b2b2b;          /* P */
+  --c-text-2: #4a4949;        /* P */
+  --c-text-muted: #6a6a6a;    /* P */
+  --c-text-label: #6c7a89;    /* C */
+  --c-text-th: #aaa5a5;       /* P */
+  --c-text-value: #a7a7a7;    /* P Arka value */
+  --c-nav: #787676;           /* P (C alt #666666) */
+  --c-btn-secondary-text: #777777; --c-btn-secondary-border: #d8d8d8; /* C modal */
+  --c-overlay: rgba(0, 0, 0, 0.4); /* C .modal */
+
+  /* Shadows (C) */
+  --shadow-card: 0 0 7px -1px rgba(77, 77, 77, 1);
+  --shadow-row: 0 0 9px 0 rgba(0, 0, 0, 0.1);
+  --shadow-tile: 4px 4px 3px -2px rgba(230, 230, 230, 1);
+  --shadow-box: 0 0 5px 1px rgba(240, 237, 240, 1);
+  --shadow-login: 4px 4px 10px 0 rgba(0, 0, 0, 0.2);
+  --shadow-list: 3px 3px 10px -4px rgba(200, 200, 205, 1);
+  --shadow-dropdown: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+  --shadow-float: 1px 8px 20px rgba(0, 0, 0, 0.1);
+
+  /* Radii (C) */
+  --r-input: 4px; --r-sm: 5px; --r-tile: 6px; --r-card: 15px; --r-modal: 0.8rem; --r-login: 20px; --r-pill: 999px;
+
+  /* Layout (P, CSS px) */
+  --h-header: 64px;
+  --h-nav: 48px;
+  --container-max: 1380px; /* C .container max-width @≥1200px */
+  --nav-breakpoint: 770px; /* C .topnav collapse */
+
+  /* Typography */
+  --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-nav: 16px; --fw-nav: 500;   /* C .topnav a */
+  --fs-h1: 20px;                   /* C .h1Color */
+  --fs-modal-title: 18px;          /* C */
+  --fs-login-title: 22px;          /* C */
+  --fs-label: 14px;                /* C .mylabel */
+  --fs-table: 15px;                /* C .mytable-row */
+
+  /* Motion (C) */
+  --t-button: all 0.3s ease-in;
+  --t-row: all 0.15s ease-in-out;
+  --t-input: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
